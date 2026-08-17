@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Green Room — Mock Interview Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ SCREEN 1 : SETUP ============ -->
+  <section id="setup-screen" class="screen active">
+    <div class="stage-glow" aria-hidden="true"></div>
+
+    <header class="brand">
+      <span class="brand-mark">●</span>
+      <span class="brand-name">The Green Room</span>
+    </header>
+
+    <div class="setup-card">
+      <p class="eyebrow">Before you go on</p>
+      <h1>Practice the answer<br>before the room asks the question.</h1>
+      <p class="setup-sub">Pick a track. You'll get a set of real questions, a running clock, and a transcript to review afterward — like a green room before you walk on stage.</p>
+
+      <div class="field-group">
+        <label class="field-label">Track</label>
+        <div class="option-row" id="track-options">
+          <button class="option-chip" data-track="dsa">DSA &amp; Problem Solving</button>
+          <button class="option-chip" data-track="backend">Backend &amp; Django</button>
+          <button class="option-chip" data-track="frontend">Frontend &amp; Web</button>
+          <button class="option-chip" data-track="hr">HR &amp; Behavioral</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Session length</label>
+        <div class="option-row" id="length-options">
+          <button class="option-chip" data-length="3">Quick · 3 questions</button>
+          <button class="option-chip" data-length="5">Standard · 5 questions</button>
+          <button class="option-chip" data-length="8">Full run · 8 questions</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Seconds per question</label>
+        <div class="option-row" id="timer-options">
+          <button class="option-chip" data-timer="60">60s</button>
+          <button class="option-chip" data-timer="90">90s</button>
+          <button class="option-chip" data-timer="120">120s</button>
+        </div>
+      </div>
+
+      <button id="start-btn" class="primary-btn" disabled>Walk in</button>
+      <p id="setup-hint" class="setup-hint">Choose a track, length, and time per question to continue.</p>
+    </div>
+
+    <button id="history-btn" class="ghost-link">View past sessions →</button>
+  </section>
+
+  <!-- ============ SCREEN 2 : INTERVIEW ============ -->
+  <section id="interview-screen" class="screen">
+    <div class="interview-top">
+      <div class="progress-track" id="progress-track"></div>
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 100 100">
+          <circle class="timer-ring-bg" cx="50" cy="50" r="44"></circle>
+          <circle class="timer-ring-fg" id="timer-ring-fg" cx="50" cy="50" r="44"></circle>
+        </svg>
+        <span id="timer-label" class="timer-label">60</span>
+      </div>
+    </div>
+
+    <div class="question-stage">
+      <p class="question-index" id="question-index">Question 1 of 5</p>
+      <h2 id="question-text" class="question-text">Loading question…</h2>
+
+      <div class="answer-zone">
+        <textarea id="answer-input" class="answer-input" placeholder="Speak it in your head first, then type your answer here…" rows="6"></textarea>
+        <div class="answer-toolbar">
+          <button id="mic-btn" class="mic-btn" type="button" title="Answer by voice (if supported)">
+            <span class="mic-dot"></span> Speak answer
+          </button>
+          <span id="mic-status" class="mic-status"></span>
+        </div>
+      </div>
+
+      <div class="confidence-zone">
+        <label class="field-label" for="confidence-slider">How confident do you feel about that answer?</label>
+        <input type="range" id="confidence-slider" min="1" max="5" value="3" />
+        <div class="confidence-labels">
+          <span>Shaky</span><span>Solid</span><span>Nailed it</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="interview-actions">
+      <button id="skip-btn" class="ghost-btn">Skip question</button>
+      <button id="next-btn" class="primary-btn">Next question →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 3 : SUMMARY ============ -->
+  <section id="summary-screen" class="screen">
+    <div class="summary-header">
+      <p class="eyebrow">Session complete</p>
+      <h1 id="summary-title">You made it through the room.</h1>
+      <p class="setup-sub" id="summary-sub"></p>
+    </div>
+
+    <div class="summary-stats" id="summary-stats"></div>
+
+    <div class="transcript" id="transcript"></div>
+
+    <div class="interview-actions">
+      <button id="restart-btn" class="ghost-btn">Back to setup</button>
+      <button id="retry-btn" class="primary-btn">Run it again →</button>
+    </div>
+  </section>
+
+  <!-- ============ SCREEN 4 : HISTORY ============ -->
+  <section id="history-screen" class="screen">
+    <div class="summary-header">
+      <p class="eyebrow">Past sessions</p>
+      <h1>Every rep counts.</h1>
+      <p class="setup-sub">Stored locally in this browser — nothing leaves your machine.</p>
+    </div>
+    <div id="history-list" class="history-list"></div>
+    <button id="history-back-btn" class="ghost-btn">← Back to setup</button>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
